@@ -1,0 +1,28 @@
+---
+description: NewsGraph 프로젝트 공통 컨텍스트 — 문서 기준, 코드 규칙, 프로토타입 범위
+alwaysApply: true
+---
+
+# NewsGraph 프로젝트 룰
+
+## 기준 문서 (작업 전 확인)
+- 제품/스키마/아키텍처 기준: `Docs/main/01~08`. 코드/폴더 변경 전 관련 문서를 먼저 본다.
+- 현재 작업(1차 프로토타입) 실행 가이드: `Docs/report/01_Prototype_Crawl_Collect_Guide.md`.
+- 용어 정의: `Docs/main/02_PRD.md` 상단(시드=keywords 등록어).
+
+## 코드 규칙
+- 도메인 우선 패키징. 도메인 간 직접 import 금지 → `shared/` 경유. `api/routes/`·`workers/`만 오케스트레이션 예외.
+- 파일명 `{기능}_{역할}.py`, 150줄 초과 시 분리. 모든 코드 파일 최상단에 **한글 docstring 헤더**(모듈명/요약/주요기능/의존성).
+- DB 쓰기는 멱등 upsert(`ON CONFLICT`), check-then-insert 금지. fetch/parse는 트랜잭션 밖, 쓰기는 짧게(`04 §5.1`).
+- 외부 호출(DB/HTTP/LLM/파일)은 try/except + 가드절(early return). 자원은 컨텍스트 매니저로 정리.
+
+## 터미널 / 환경
+- 터미널은 PowerShell. `2>&1` 사용 금지. 디버깅은 실시간 로그 출력.
+- 시크릿 설정(`Env/config_back.json`, `config_front.json`)은 커밋 금지(example 만 커밋). 값 하드코딩 금지 → config 로더 경유.
+
+## 프로토타입(1차) 범위
+- 크롤링 + 수집 + TestPage 목록만. AI/NLP/Celery/인증/다국어는 후속.
+- 작업 시 요청 범위 밖 파일을 임의 수정/리팩터링하지 않는다.
+
+## 작업 후
+- 파일 변경이 있으면 `Docs/log/log.md`를 최신 우선으로 갱신한다(로그 규칙).

@@ -1,0 +1,34 @@
+{
+  "_note": "이 파일은 템플릿입니다. 복사해 Env/config_front.json 으로 저장하세요. config_front.json 은 .gitignore 로 커밋되지 않습니다.",
+  "meta": {
+    "service": "NewsGraph-Frontend",
+    "version": "0.1.0",
+    "profile": "dev"
+  },
+  "api": {
+    "backend": {
+      "base_url": "http://localhost:8000",
+      "timeout_ms": 10000
+    }
+  },
+  "global": {
+    "app": {
+      "title": "NewsGraph",
+      "default_locale": "ko",
+      "supported_locales": ["ko", "en"],
+      "theme": "light"
+    },
+    "feature_flags": {},
+    "external": {
+      "analytics_key": "",
+      "map_api_key": ""
+    }
+  },
+  "test_page": {
+    "_note": "프로토타입 TestPage 전용 설정. 백엔드 API 베이스 경로.",
+    "enabled": true,
+    "options": {
+      "api_prefix": "/api/v1"
+    }
+  }
+}

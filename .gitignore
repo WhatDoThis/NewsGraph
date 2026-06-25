@@ -1,0 +1,58 @@
+# ===== NewsGraph .gitignore =====
+
+# --- Secrets / 실제 설정 (example 만 커밋) ---
+Env/config_back.json
+Env/config_front.json
+*.local.json
+.env
+.env.*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+# 주의: 'env/' 같은 광범위 패턴은 Windows에서 대소문자 무시로 'Env/'(설정 폴더)를 삼킴 → 사용 금지
+.python-version
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- uv / pip ---
+pip-wheel-metadata/
+
+# --- Node / Next.js (Frontend) ---
+node_modules/
+.next/
+out/
+.turbo/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# --- Logs ---
+logs/
+*.log
+
+# --- 로컬 DB / 프로토타입 SQLite ---
+*.sqlite
+*.sqlite3
+*.db
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# --- Cursor (룰/스킬은 커밋, 캐시는 제외) ---
+.cursor/projects/
+.cursor/agent-transcripts/

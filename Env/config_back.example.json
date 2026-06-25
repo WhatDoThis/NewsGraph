@@ -1,0 +1,56 @@
+{
+  "_note": "이 파일은 템플릿입니다. 복사해 Env/config_back.json 으로 저장하고 실제 시크릿(password/jwt_secret 등)을 채우세요. config_back.json 은 .gitignore 로 커밋되지 않습니다.",
+  "meta": {
+    "service": "NewsGraph-Backend",
+    "version": "0.1.0",
+    "profile": "dev"
+  },
+  "db": {
+    "relational": {
+      "engine": "postgresql",
+      "host": "115.68.227.200",
+      "port": 5432,
+      "database": "news_data",
+      "user": "news",
+      "password": ""
+    },
+    "graph": {
+      "engine": "neo4j",
+      "uri": "",
+      "user": "",
+      "password": ""
+    },
+    "cache": {
+      "engine": "redis",
+      "host": "",
+      "port": 6379,
+      "password": ""
+    }
+  },
+  "global": {
+    "server": {
+      "host": "0.0.0.0",
+      "port": 8000
+    },
+    "logging": {
+      "level": "INFO",
+      "dir": "./logs"
+    },
+    "security": {
+      "jwt_secret": "",
+      "token_expire_min": 60
+    },
+    "retention": {
+      "article_days": 30
+    }
+  },
+  "crawler": {
+    "enabled": true,
+    "options": {
+      "concurrency": 8,
+      "request_timeout_ms": 10000,
+      "user_agent": "NewsGraphBot/0.1 (+https://github.com/WhatDoThis/NewsGraph)",
+      "title_jaccard_threshold": 0.45
+    }
+  }
+}
